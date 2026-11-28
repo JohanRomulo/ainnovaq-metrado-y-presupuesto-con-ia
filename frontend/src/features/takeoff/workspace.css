@@ -1,0 +1,41 @@
+.takeoff-canvas { width: 100%; height: 100%; display: block; cursor: default; user-select: none; touch-action: none; }
+.takeoff-canvas.panning { cursor: grabbing; }
+.mode-color .el:not(.selected):not(.highlighted) { opacity: 0.7; }
+
+.el { vector-effect: non-scaling-stroke; stroke-width: 1.4; cursor: pointer; transition: opacity 0.12s; }
+.el.pol { fill-opacity: 0.16; }
+.el.lin { fill: none; stroke-width: 2.2; }
+.el.review { stroke-dasharray: 5 3; }
+.el.doubtful { stroke-dasharray: 1.5 2.5; stroke-width: 2.2; }
+.el.tiny { stroke-dasharray: none; stroke-width: 1; opacity: 0.7; }
+.el.other { stroke-width: 0.8; fill-opacity: 0.04; }
+.el.dimmed { opacity: 0.1; }
+.el.unfocused { opacity: 0.06 !important; pointer-events: none; }
+.el.focus-other { opacity: 0.75 !important; }
+.focusing .el.selected { animation: focus-pulse 1.2s ease-in-out infinite; }
+@keyframes focus-pulse { 50% { stroke-width: 5; fill-opacity: 0.5; } }
+.el.set-aside { opacity: 0.35; }
+.el.other:not(.selected) { pointer-events: visibleStroke; }
+.el.locked { pointer-events: none; }
+.side-pick { cursor: pointer; }
+.el:hover { stroke-width: 2.6; fill-opacity: 0.3; }
+.el.selected { stroke-width: 3; fill-opacity: 0.38; filter: drop-shadow(0 0 2.5px rgba(96, 165, 250, 0.95)); }
+.el.highlighted { stroke-width: 2.4; fill-opacity: 0.32; opacity: 1 !important; }
+.el.without-line { stroke: #ef4444 !important; fill: #ef4444 !important; stroke-dasharray: 4 2; }
+.el.change-new { stroke: #22c55e !important; fill: #22c55e !important; stroke-width: 2.8; fill-opacity: 0.35; }
+.el.change-modified { stroke: #f59e0b !important; fill: #f59e0b !important; stroke-width: 2.8; fill-opacity: 0.35; }
+.el.manual { stroke-dasharray: none; }
+.ghost { fill: #ef4444; fill-opacity: 0.15; stroke: #ef4444; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; stroke-width: 1.6; }
+.outside-veil { fill-opacity: 0.86; pointer-events: none; }
+.view-frame { fill: none; stroke: var(--border-strong); stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; stroke-width: 1; }
+.view-frame.active { stroke: var(--info); stroke-width: 1.5; }
+.view-title { font-family: var(--font-sans); fill: var(--subtle); font-weight: 600; }
+.selection-rect { fill: rgba(59, 130, 246, 0.1); stroke: #3b82f6; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+
+.canvas-float { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--overlay-shadow); }
+
+.handle { fill: var(--panel); stroke: #3b82f6; stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: grab; }
+.handle:hover { fill: #3b82f6; }
+.dimension { fill: #3b82f6; font-family: var(--font-mono); font-weight: 600; pointer-events: none; paint-order: stroke; stroke: var(--canvas); }
+.edit-outline { fill: rgba(59, 130, 246, 0.08); stroke: #3b82f6; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 4 3; pointer-events: none; }
+.new-shape { fill: rgba(34, 197, 94, 0.15); stroke: #22c55e; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }

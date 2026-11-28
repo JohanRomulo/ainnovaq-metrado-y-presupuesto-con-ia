@@ -1,0 +1,21 @@
+{
+  "family": "04_gradient_boosting",
+  "name": "lgbm",
+  "params": {
+    "implementation": "lgbm",
+    "n_estimators": 600,
+    "learning_rate": 0.1,
+    "num_leaves": 63,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "patience": 20
+  },
+  "f1_macro_cv": 0.9941860305888724,
+  "f1_macro_std": 0.001015479915952553,
+  "best_baseline_f1_macro": 0.03906249282152676,
+  "rule": "mayor F1 macro; empate dentro de una desviación: menor log loss, más rápido, más liviano",
+  "smoke": false
+}

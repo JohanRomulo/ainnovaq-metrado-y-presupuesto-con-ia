@@ -1,0 +1,11 @@
+**/__pycache__
+**/*.parquet
+*.zip
+*.xlsx
+.venv
+legacy/
+data/
+training/
+notebooks/
+results/
+tests/

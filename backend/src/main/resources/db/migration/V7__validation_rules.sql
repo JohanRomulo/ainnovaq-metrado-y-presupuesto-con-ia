@@ -1,0 +1,18 @@
+INSERT INTO validation_rules (description, evaluated_field, operator, min_value, max_value, expected_unit,
+                              applicable_element, applicable_project_type, alert_level, standard_reference) VALUES
+    ('Altura mínima del muro (altura libre de piso a cielo raso en vivienda)', 'ELEMENT_HEIGHT', 'GREATER_OR_EQUAL',
+     2.30, NULL, NULL, 'WALL', NULL, 'WARNING', 'A.020 art. 9.1; A.010 art. 18.1'),
+    ('Altura mínima del vano de puerta', 'ELEMENT_HEIGHT', 'GREATER_OR_EQUAL',
+     2.10, NULL, NULL, 'DOOR', NULL, 'WARNING', 'A.020 art. 12.2 a); A.010 art. 19.1'),
+    ('Ancho mínimo del vano de puerta (0.70 m baños; 0.80 m ambientes; 0.90 m acceso)', 'ELEMENT_LENGTH',
+     'GREATER_OR_EQUAL', 0.70, NULL, NULL, 'DOOR', NULL, 'WARNING', 'A.020 art. 12.2 b), cuadro 06'),
+    ('Dimensión menor de la columna del sistema sismorresistente', 'ELEMENT_WIDTH', 'GREATER_OR_EQUAL',
+     0.25, NULL, NULL, 'COLUMN', NULL, 'WARNING', 'E.060 21.6.1.2'),
+    ('Ancho mínimo de la viga del sistema sismorresistente', 'ELEMENT_WIDTH', 'GREATER_OR_EQUAL',
+     0.25, NULL, NULL, 'BEAM', NULL, 'WARNING', 'E.060 21.5.1.3'),
+    ('Espesor mínimo de la placa (muro de corte)', 'ELEMENT_THICKNESS', 'GREATER_OR_EQUAL',
+     0.15, NULL, NULL, 'SHEAR_WALL', NULL, 'WARNING', 'E.060 21.9.3.2'),
+    ('Altura mínima de la zapata (0.30 m sobre el refuerzo + recubrimiento de 70 mm + barra)', 'ELEMENT_HEIGHT',
+     'GREATER_OR_EQUAL', 0.39, NULL, NULL, 'FOOTING', NULL, 'WARNING', 'E.060 15.7 y 7.7.1'),
+    ('Altura mínima del cimiento corrido (profundidad mínima de cimentación)', 'ELEMENT_HEIGHT', 'GREATER_OR_EQUAL',
+     0.80, NULL, NULL, 'STRIP_FOUNDATION', NULL, 'WARNING', 'E.050 art. 26');

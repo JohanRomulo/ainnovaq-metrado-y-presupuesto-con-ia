@@ -1,0 +1,51 @@
+{
+  "same_handles": {
+    "pairs": 20,
+    "elements": 5506,
+    "paired_right": 0.9998183799491464,
+    "status_right": 0.9998183799491464,
+    "added_marked_new": 0.9565217391304348,
+    "UNCHANGED": {
+      "elements": 5427,
+      "right": 1.0
+    },
+    "MODIFIED": {
+      "elements": 41,
+      "right": 1.0
+    },
+    "REMOVED": {
+      "elements": 38,
+      "right": 0.9736842105263158
+    },
+    "matched_by": {
+      "HANDLES": 5468,
+      "None": 22,
+      "OUTLINE": 1
+    }
+  },
+  "new_handles": {
+    "pairs": 20,
+    "elements": 6287,
+    "paired_right": 0.9996818832511531,
+    "status_right": 0.9993637665023063,
+    "added_marked_new": 1.0,
+    "UNCHANGED": {
+      "elements": 6214,
+      "right": 0.9995172191824911
+    },
+    "MODIFIED": {
+      "elements": 44,
+      "right": 0.9772727272727273
+    },
+    "REMOVED": {
+      "elements": 29,
+      "right": 1.0
+    },
+    "matched_by": {
+      "GEOMETRY": 5477,
+      "OUTLINE": 44,
+      "None": 20,
+      "HANDLES": 735
+    }
+  }
+}

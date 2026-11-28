@@ -1,0 +1,438 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AINNOVAQ test environment: one EC2 instance for the application (frontend, backend, PostgreSQL) and one for the
+  ai-service, behind CloudFront for HTTPS, for measuring large drawings and the project demo. Everything can be deleted
+  and created again; test data is not meant to survive the stack.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  AppInstanceType:
+    Type: String
+    Default: c7i-flex.large
+    AllowedValues: [c7i-flex.large, m7i-flex.large]
+    Description: Frontend, backend and database. Free-plan eligible; the 2 GB types are too tight for the backend.
+  AiInstanceType:
+    Type: String
+    Default: m7i-flex.large
+    AllowedValues: [m7i-flex.large, c7i-flex.large]
+    Description: The ai-service. A large drawing takes over 3 GB. Free-plan eligible, and the largest one.
+  AvailabilityZone:
+    Type: AWS::EC2::AvailabilityZone::Name
+    Default: us-east-1a
+    Description: Change it if an instance type has no capacity here.
+  VolumeGiB:
+    Type: Number
+    Default: 15
+    MinValue: 10
+    MaxValue: 30
+    Description: Disk of each instance. The free plan covers 30 GB of EBS in total.
+  LatestAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Only for new instances. It resolves to the newest image on every update.
+  AppAmi:
+    Type: String
+    Default: ""
+    AllowedPattern: ^$|^ami-[0-9a-f]+$
+    Description: >-
+      The image the application instance already runs; ctl.sh passes it so that a newer Amazon Linux does not replace
+      the instance and its data. Empty takes LatestAmi.
+  AiAmi:
+    Type: String
+    Default: ""
+    AllowedPattern: ^$|^ami-[0-9a-f]+$
+    Description: The same for the ai-service instance.
+  CloudFrontPrefixList:
+    Type: String
+    Default: pl-3b927c52
+    AllowedPattern: ^pl-[0-9a-f]+$
+    Description: com.amazonaws.global.cloudfront.origin-facing in us-east-1. It differs in other regions.
+  IdlePeriodsBeforeStop:
+    Type: Number
+    Default: 24
+    MinValue: 6
+    MaxValue: 144
+    Description: Periods of 5 minutes idle after which an instance stops, so a forgotten one does not spend the credits.
+  NotificationEmail:
+    Type: String
+    Default: ""
+    AllowedPattern: ^$|^[^@\s]+@[^@\s]+$
+    Description: Optional. Receives the budget alerts; empty creates no budget.
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 20
+    MinValue: 1
+
+Conditions:
+  HasBudget: !Not [!Equals [!Ref NotificationEmail, ""]]
+  HasAppAmi: !Not [!Equals [!Ref AppAmi, ""]]
+  HasAiAmi: !Not [!Equals [!Ref AiAmi, ""]]
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: A network of its own, so deleting the stack leaves nothing behind and touches nothing else in the account.
+    Properties:
+      CidrBlock: 10.60.0.0/24
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - { Key: Name, Value: !Ref AWS::StackName }
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Public addresses instead of a private subnet, whose NAT gateway would cost more than the instances.
+    Properties:
+      VpcId: !Ref Vpc
+      AvailabilityZone: !Ref AvailabilityZone
+      CidrBlock: 10.60.0.0/25
+      MapPublicIpOnLaunch: true
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  SubnetRouteTable:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Only CloudFront reaches the site, so all traffic comes through HTTPS. There is no SSH, administration goes
+          through Session Manager, and the backend and the database publish no ports.
+    Properties:
+      GroupDescription: AINNOVAQ site, from CloudFront only
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          SourcePrefixListId: !Ref CloudFrontPrefixList
+          Description: The site, through CloudFront
+
+  AiSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The ai-service has no login of its own, so only the instance of the backend can reach it.
+    Properties:
+      GroupDescription: AINNOVAQ ai-service, from the application only
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          SourceSecurityGroupId: !Ref AppSecurityGroup
+          Description: The ai-service, from the backend
+
+  DeployBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Carries the code, the configuration and the test drawing to the instances, and the results back.
+        must:
+          - No versioning and no Retain on purpose. Nothing here is the only copy, and it must go with the stack so it
+            stops costing. infra/aws/ctl.sh destroy empties it first.
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  DeployBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DeployBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt DeployBucket.Arn
+              - !Sub ${DeployBucket.Arn}/*
+            Condition:
+              Bool: { aws:SecureTransport: "false" }
+
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Session Manager for administration and logs, and reading or leaving files in its own bucket. Nothing else.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: deploy-bucket
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DeployBucket.Arn
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub ${DeployBucket.Arn}/*
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub ${DeployBucket.Arn}/results/*
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref InstanceRole]
+
+  AppAddress:
+    Type: AWS::EC2::EIP
+    DependsOn: GatewayAttachment
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: A fixed address, so the origin of CloudFront stays valid when the instance stops between sessions.
+    Properties:
+      Domain: vpc
+
+  AppInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: InternetRoute
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Frontend, backend and PostgreSQL in docker-compose. User data only prepares Docker; infra/aws/ctl.sh brings
+          the application.
+        must:
+          - On demand. It spends credits at its hourly price while running, it is not free.
+    Properties:
+      InstanceType: !Ref AppInstanceType
+      ImageId: !If [HasAppAmi, !Ref AppAmi, !Ref LatestAmi]
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds: [!Ref AppSecurityGroup]
+      IamInstanceProfile: !Ref InstanceProfile
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: !Ref VolumeGiB
+            Encrypted: true
+            DeleteOnTermination: true
+      Tags:
+        - { Key: Name, Value: !Sub "${AWS::StackName}-app" }
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker
+          systemctl enable --now docker
+          mkdir -p /usr/libexec/docker/cli-plugins
+          curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-compose \
+            https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-linux-x86_64
+          curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-buildx \
+            https://github.com/docker/buildx/releases/download/v0.29.1/buildx-v0.29.1.linux-amd64
+          chmod +x /usr/libexec/docker/cli-plugins/docker-compose /usr/libexec/docker/cli-plugins/docker-buildx
+          docker compose version
+          touch /var/lib/ainnovaq-ready
+
+  AppAddressAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt AppAddress.AllocationId
+      InstanceId: !Ref AppInstance
+
+  AiInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: InternetRoute
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The ai-service on its own, so a large drawing does not slow down the application nor take its memory.
+        must:
+          - On demand. It spends credits at its hourly price while running, it is not free.
+    Properties:
+      InstanceType: !Ref AiInstanceType
+      ImageId: !If [HasAiAmi, !Ref AiAmi, !Ref LatestAmi]
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds: [!Ref AiSecurityGroup]
+      IamInstanceProfile: !Ref InstanceProfile
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: !Ref VolumeGiB
+            Encrypted: true
+            DeleteOnTermination: true
+      Tags:
+        - { Key: Name, Value: !Sub "${AWS::StackName}-ai" }
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker
+          systemctl enable --now docker
+          mkdir -p /usr/libexec/docker/cli-plugins
+          curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-buildx \
+            https://github.com/docker/buildx/releases/download/v0.29.1/buildx-v0.29.1.linux-amd64
+          chmod +x /usr/libexec/docker/cli-plugins/docker-buildx
+          touch /var/lib/ainnovaq-ready
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          HTTPS with the certificate of AWS on its own address, with no domain to buy and no third party. The session
+          cookies are Secure, so without HTTPS nobody can sign in. The application never caches, only its static files.
+        must:
+          - An answer that takes over 60 s is cut here. The inspection goes on in the backend and the page asks again.
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub ${AWS::StackName} site
+        HttpVersion: http2
+        PriceClass: PriceClass_All
+        Origins:
+          - Id: app
+            DomainName: !Sub
+              - ec2-${Dashed}.compute-1.amazonaws.com
+              - Dashed: !Join ["-", !Split [".", !Ref AppAddress]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: http-only
+              HTTPPort: 80
+              OriginReadTimeout: 60
+              OriginKeepaliveTimeout: 60
+        DefaultCacheBehavior:
+          TargetOriginId: app
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3
+        CacheBehaviors:
+          - PathPattern: /_next/static/*
+            TargetOriginId: app
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+  AppIdleStopAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: A safety net for the credits. A running instance is what costs; a forgotten one would spend them all.
+        must:
+          - It only stops the instance, nothing is lost. Start it again with infra/aws/ctl.sh start.
+    Properties:
+      AlarmDescription: Stops the application instance when it has been idle
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions:
+        - { Name: InstanceId, Value: !Ref AppInstance }
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: !Ref IdlePeriodsBeforeStop
+      Threshold: 5
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Sub arn:aws:automate:${AWS::Region}:ec2:stop
+
+  AiIdleStopAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The most expensive instance, idle while the architect reviews. Without it, processing fails with a clear
+          message until infra/aws/ctl.sh start.
+    Properties:
+      AlarmDescription: Stops the ai-service instance when it has been idle
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions:
+        - { Name: InstanceId, Value: !Ref AiInstance }
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: !Ref IdlePeriodsBeforeStop
+      Threshold: 5
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Sub arn:aws:automate:${AWS::Region}:ec2:stop
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasBudget
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Warns of the real cost, with the credits left out so they do not hide it.
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50, ThresholdType: PERCENTAGE }
+          Subscribers:
+            - { SubscriptionType: EMAIL, Address: !Ref NotificationEmail }
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 90, ThresholdType: PERCENTAGE }
+          Subscribers:
+            - { SubscriptionType: EMAIL, Address: !Ref NotificationEmail }
+
+Outputs:
+  SiteUrl:
+    Description: The application
+    Value: !Sub https://${Distribution.DomainName}
+  AppInstanceId:
+    Value: !Ref AppInstance
+  AiInstanceId:
+    Value: !Ref AiInstance
+  AiPrivateIp:
+    Description: Where the backend finds the ai-service; it does not change when the instance stops
+    Value: !GetAtt AiInstance.PrivateIp
+  BucketName:
+    Value: !Ref DeployBucket

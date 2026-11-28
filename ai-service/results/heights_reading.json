@@ -1,0 +1,69 @@
+{
+  "projects": 40,
+  "by_parameter": {
+    "BEAM HEIGHT": {
+      "expected": 27,
+      "made": 27,
+      "right": 27,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "BEAM THICKNESS": {
+      "expected": 27,
+      "made": 27,
+      "right": 27,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "COLUMN HEIGHT": {
+      "expected": 20,
+      "made": 20,
+      "right": 20,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "DOOR HEIGHT": {
+      "expected": 16,
+      "made": 16,
+      "right": 16,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "FOOTING HEIGHT": {
+      "expected": 17,
+      "made": 17,
+      "right": 17,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "SHEAR_WALL HEIGHT": {
+      "expected": 20,
+      "made": 20,
+      "right": 20,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "WALL HEIGHT": {
+      "expected": 20,
+      "made": 20,
+      "right": 20,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    },
+    "WINDOW HEIGHT": {
+      "expected": 16,
+      "made": 16,
+      "right": 16,
+      "unexpected": 0,
+      "read": 1.0,
+      "right_when_read": 1.0
+    }
+  }
+}

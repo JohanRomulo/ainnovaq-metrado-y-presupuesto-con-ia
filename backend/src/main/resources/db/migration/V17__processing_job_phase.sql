@@ -1,0 +1,3 @@
+ALTER TABLE processing_jobs ADD COLUMN phase VARCHAR(20) NOT NULL DEFAULT 'READING';
+ALTER TABLE processing_jobs ADD CONSTRAINT ck_processing_jobs_phase
+    CHECK (phase IN ('READING', 'IDENTIFYING', 'LOCATING', 'CALCULATING'));

@@ -1,0 +1,312 @@
+{
+  "classes": [
+    {
+      "code": "FOOTING",
+      "discipline": "STRUCTURES",
+      "name": "Zapata",
+      "base": "AREA",
+      "priority": 1
+    },
+    {
+      "code": "STRIP_FOUNDATION",
+      "discipline": "STRUCTURES",
+      "name": "Cimiento corrido",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "FOUNDATION_BEAM",
+      "discipline": "STRUCTURES",
+      "name": "Viga de cimentación",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "PLINTH",
+      "discipline": "STRUCTURES",
+      "name": "Sobrecimiento",
+      "base": "LENGTH",
+      "priority": 2
+    },
+    {
+      "code": "COLUMN",
+      "discipline": "STRUCTURES",
+      "name": "Columna",
+      "base": "AREA",
+      "priority": 1
+    },
+    {
+      "code": "SHEAR_WALL",
+      "discipline": "STRUCTURES",
+      "name": "Placa",
+      "base": "AREA",
+      "priority": 1
+    },
+    {
+      "code": "BEAM",
+      "discipline": "STRUCTURES",
+      "name": "Viga",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "SLAB",
+      "discipline": "STRUCTURES",
+      "name": "Losa",
+      "base": "AREA",
+      "priority": 1
+    },
+    {
+      "code": "STAIRS",
+      "discipline": "STRUCTURES",
+      "name": "Escalera",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "RETAINING_WALL",
+      "discipline": "STRUCTURES",
+      "name": "Muro de contención",
+      "base": "LENGTH",
+      "priority": 2
+    },
+    {
+      "code": "WATER_TANK",
+      "discipline": "STRUCTURES",
+      "name": "Cisterna o tanque",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "WALL",
+      "discipline": "ARCHITECTURE",
+      "name": "Muro",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "DOOR",
+      "discipline": "ARCHITECTURE",
+      "name": "Puerta",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "WINDOW",
+      "discipline": "ARCHITECTURE",
+      "name": "Ventana",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "FLOOR",
+      "discipline": "ARCHITECTURE",
+      "name": "Piso",
+      "base": "AREA",
+      "priority": 1
+    },
+    {
+      "code": "RAILING",
+      "discipline": "ARCHITECTURE",
+      "name": "Baranda",
+      "base": "LENGTH",
+      "priority": 2
+    },
+    {
+      "code": "ROOF_COVER",
+      "discipline": "ARCHITECTURE",
+      "name": "Cobertura",
+      "base": "AREA",
+      "priority": 2
+    },
+    {
+      "code": "TOILET",
+      "discipline": "PLUMBING",
+      "name": "Inodoro",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "BIDET",
+      "discipline": "PLUMBING",
+      "name": "Bidet",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "SINK",
+      "discipline": "PLUMBING",
+      "name": "Lavatorio",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "KITCHEN_SINK",
+      "discipline": "PLUMBING",
+      "name": "Lavadero",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "SHOWER",
+      "discipline": "PLUMBING",
+      "name": "Ducha",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "URINAL",
+      "discipline": "PLUMBING",
+      "name": "Urinario",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "FLOOR_DRAIN",
+      "discipline": "PLUMBING",
+      "name": "Sumidero",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "CLEANOUT_BOX",
+      "discipline": "PLUMBING",
+      "name": "Caja de registro",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "THREADED_CLEANOUT",
+      "discipline": "PLUMBING",
+      "name": "Registro roscado",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "VALVE",
+      "discipline": "PLUMBING",
+      "name": "Válvula",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "WATER_HEATER",
+      "discipline": "PLUMBING",
+      "name": "Terma",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "COLD_WATER_PIPE",
+      "discipline": "PLUMBING",
+      "name": "Tubería de agua fría",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "HOT_WATER_PIPE",
+      "discipline": "PLUMBING",
+      "name": "Tubería de agua caliente",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "DRAIN_PIPE",
+      "discipline": "PLUMBING",
+      "name": "Tubería de desagüe",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "VENT_PIPE",
+      "discipline": "PLUMBING",
+      "name": "Salida de ventilación",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "OUTLET",
+      "discipline": "ELECTRICAL",
+      "name": "Tomacorriente",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "SWITCH",
+      "discipline": "ELECTRICAL",
+      "name": "Interruptor",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "LIGHT_POINT",
+      "discipline": "ELECTRICAL",
+      "name": "Salida de luz",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "PANEL_BOARD",
+      "discipline": "ELECTRICAL",
+      "name": "Tablero",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "ELECTRICAL_CONDUIT",
+      "discipline": "ELECTRICAL",
+      "name": "Canalización eléctrica",
+      "base": "LENGTH",
+      "priority": 1
+    },
+    {
+      "code": "SPECIAL_OUTLET",
+      "discipline": "ELECTRICAL",
+      "name": "Salida especial",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "COMMUNICATIONS",
+      "discipline": "ELECTRICAL",
+      "name": "Comunicaciones",
+      "base": "COUNT",
+      "priority": 1
+    },
+    {
+      "code": "DOORBELL",
+      "discipline": "ELECTRICAL",
+      "name": "Timbre",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "GROUNDING",
+      "discipline": "ELECTRICAL",
+      "name": "Pozo a tierra",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "GAS_POINT",
+      "discipline": "ELECTRICAL",
+      "name": "Punto de gas",
+      "base": "COUNT",
+      "priority": 2
+    },
+    {
+      "code": "GAS_PIPE",
+      "discipline": "ELECTRICAL",
+      "name": "Tubería de gas",
+      "base": "LENGTH",
+      "priority": 2
+    },
+    {
+      "code": "OTHER",
+      "discipline": null,
+      "name": "Otro",
+      "base": null,
+      "priority": null
+    }
+  ]
+}

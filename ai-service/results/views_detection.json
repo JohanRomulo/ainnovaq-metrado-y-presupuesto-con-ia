@@ -1,0 +1,105 @@
+{
+  "single": {
+    "drawings": 30,
+    "candidates_in_right_view": 1.0,
+    "views_found": 1.0,
+    "true_views": 40,
+    "detected_views": 41,
+    "view_type_accuracy": 1.0,
+    "type_errors": {}
+  },
+  "multi": {
+    "drawings": 30,
+    "candidates_in_right_view": 0.9887287024901704,
+    "views_found": 0.9859154929577465,
+    "true_views": 142,
+    "detected_views": 140,
+    "view_type_accuracy": 1.0,
+    "type_errors": {}
+  },
+  "sheet_set": {
+    "drawings": 30,
+    "candidates_in_right_view": 0.9986382206082615,
+    "views_found": 0.9796747967479674,
+    "true_views": 246,
+    "detected_views": 244,
+    "view_type_accuracy": 1.0,
+    "sheets_found": 1.0,
+    "codes_read": 1.0,
+    "type_errors": {}
+  },
+  "worst": [
+    {
+      "kind": "multi",
+      "seed": 50009,
+      "candidates": 916,
+      "right": 891,
+      "true_views": 8,
+      "found": 8,
+      "detected_views": 8
+    },
+    {
+      "kind": "multi",
+      "seed": 50018,
+      "candidates": 984,
+      "right": 964,
+      "true_views": 8,
+      "found": 8,
+      "detected_views": 8
+    },
+    {
+      "kind": "multi",
+      "seed": 50028,
+      "candidates": 444,
+      "right": 435,
+      "true_views": 5,
+      "found": 4,
+      "detected_views": 4
+    },
+    {
+      "kind": "multi",
+      "seed": 50012,
+      "candidates": 822,
+      "right": 807,
+      "true_views": 5,
+      "found": 5,
+      "detected_views": 5
+    },
+    {
+      "kind": "multi",
+      "seed": 50027,
+      "candidates": 854,
+      "right": 839,
+      "true_views": 6,
+      "found": 6,
+      "detected_views": 6
+    },
+    {
+      "kind": "multi",
+      "seed": 50000,
+      "candidates": 572,
+      "right": 562,
+      "true_views": 5,
+      "found": 5,
+      "detected_views": 5
+    },
+    {
+      "kind": "multi",
+      "seed": 50004,
+      "candidates": 631,
+      "right": 620,
+      "true_views": 6,
+      "found": 5,
+      "detected_views": 5
+    },
+    {
+      "kind": "multi",
+      "seed": 50003,
+      "candidates": 588,
+      "right": 578,
+      "true_views": 4,
+      "found": 4,
+      "detected_views": 4
+    }
+  ]
+}

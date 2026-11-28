@@ -1,0 +1,19 @@
+services:
+  postgres:
+    ports: !reset []
+    restart: unless-stopped
+
+  backend:
+    environment:
+      AI_SERVICE_URL: ${AI_SERVICE_URL:?set AI_SERVICE_URL}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError
+    ports: !reset []
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    ports: !override
+      - "80:3000"
+    restart: unless-stopped

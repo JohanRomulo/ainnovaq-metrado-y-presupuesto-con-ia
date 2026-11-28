@@ -1,0 +1,819 @@
+{
+  "family": "03_random_forest",
+  "name": "rf_libre",
+  "params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "smoke": false,
+  "folds": [
+    {
+      "f1_macro": 0.9922757117377571,
+      "f1_weighted": 0.9954077455509873,
+      "accuracy": 0.9954220097630068,
+      "log_loss": 0.03696782353340949,
+      "per_class": {
+        "BEAM": {
+          "precision": 0.9937238493723849,
+          "recall": 0.9942438513867086,
+          "f1": 0.9939837823698666,
+          "support": 1911
+        },
+        "COLD_WATER_PIPE": {
+          "precision": 0.9962546816479401,
+          "recall": 0.9743589743589743,
+          "f1": 0.9851851851851852,
+          "support": 273
+        },
+        "COLUMN": {
+          "precision": 0.9978890807906352,
+          "recall": 0.9998077292828302,
+          "f1": 0.9988474836726854,
+          "support": 5201
+        },
+        "DOOR": {
+          "precision": 0.9956822107081175,
+          "recall": 0.9896995708154507,
+          "f1": 0.9926818768833405,
+          "support": 1165
+        },
+        "DRAIN_OR_CLEANOUT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 180
+        },
+        "DRAIN_PIPE": {
+          "precision": 1.0,
+          "recall": 0.9572649572649573,
+          "f1": 0.9781659388646288,
+          "support": 351
+        },
+        "ELECTRICAL_CONDUIT": {
+          "precision": 0.9921875,
+          "recall": 1.0,
+          "f1": 0.996078431372549,
+          "support": 2032
+        },
+        "FLOOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 286
+        },
+        "FOOTING": {
+          "precision": 1.0,
+          "recall": 0.9908256880733946,
+          "f1": 0.9953917050691244,
+          "support": 1090
+        },
+        "HOT_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.967741935483871,
+          "support": 96
+        },
+        "LIGHT_POINT": {
+          "precision": 0.9987966305655837,
+          "recall": 1.0,
+          "f1": 0.9993979530403372,
+          "support": 830
+        },
+        "OTHER": {
+          "precision": 0.9948741314500512,
+          "recall": 0.9946475344493794,
+          "f1": 0.9947608200455581,
+          "support": 8781
+        },
+        "OUTLET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1518
+        },
+        "PANEL_BOARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 38
+        },
+        "RETAINING_WALL": {
+          "precision": 0.9696969696969697,
+          "recall": 0.9411764705882353,
+          "f1": 0.9552238805970149,
+          "support": 68
+        },
+        "SHEAR_WALL": {
+          "precision": 0.9891304347826086,
+          "recall": 0.9806034482758621,
+          "f1": 0.9848484848484849,
+          "support": 464
+        },
+        "SHOWER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 178
+        },
+        "SINK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 315
+        },
+        "STRIP_FOUNDATION": {
+          "precision": 0.997134670487106,
+          "recall": 0.9713886950453594,
+          "f1": 0.9840933191940615,
+          "support": 1433
+        },
+        "SWITCH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 638
+        },
+        "TOILET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 205
+        },
+        "WALL": {
+          "precision": 0.9934045750542662,
+          "recall": 0.9984895527397835,
+          "f1": 0.9959405733417033,
+          "support": 11917
+        },
+        "WINDOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 567
+        }
+      },
+      "fold": 0,
+      "fit_seconds": 56.093841791152954,
+      "predict_ms_per_1000": 29.441706522838277,
+      "rows_train": 158994,
+      "rows_valid": 39537
+    },
+    {
+      "f1_macro": 0.9937503572230674,
+      "f1_weighted": 0.9979738608394338,
+      "accuracy": 0.9979785274695656,
+      "log_loss": 0.024529583528845825,
+      "per_class": {
+        "BEAM": {
+          "precision": 0.9980833732630571,
+          "recall": 0.995697896749522,
+          "f1": 0.9968892079444843,
+          "support": 2092
+        },
+        "COLD_WATER_PIPE": {
+          "precision": 0.9865951742627346,
+          "recall": 1.0,
+          "f1": 0.9932523616734144,
+          "support": 368
+        },
+        "COLUMN": {
+          "precision": 0.9992937853107344,
+          "recall": 1.0,
+          "f1": 0.9996467679265277,
+          "support": 5660
+        },
+        "DOOR": {
+          "precision": 0.9917787742899851,
+          "recall": 0.9984951091045899,
+          "f1": 0.9951256092988376,
+          "support": 1329
+        },
+        "DRAIN_OR_CLEANOUT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 225
+        },
+        "DRAIN_PIPE": {
+          "precision": 0.9935760171306209,
+          "recall": 0.9809725158562368,
+          "f1": 0.9872340425531915,
+          "support": 473
+        },
+        "ELECTRICAL_CONDUIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2068
+        },
+        "FLOOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 376
+        },
+        "FOOTING": {
+          "precision": 0.9978021978021978,
+          "recall": 0.9988998899889989,
+          "f1": 0.9983507421660253,
+          "support": 909
+        },
+        "HOT_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 132
+        },
+        "LIGHT_POINT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 811
+        },
+        "OTHER": {
+          "precision": 0.9989355525449971,
+          "recall": 0.997969837587007,
+          "f1": 0.9984524615533417,
+          "support": 10344
+        },
+        "OUTLET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1574
+        },
+        "PANEL_BOARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 44
+        },
+        "RETAINING_WALL": {
+          "precision": 0.9787234042553191,
+          "recall": 0.8518518518518519,
+          "f1": 0.9108910891089109,
+          "support": 54
+        },
+        "SHEAR_WALL": {
+          "precision": 0.9702276707530648,
+          "recall": 0.992831541218638,
+          "f1": 0.9813994685562445,
+          "support": 558
+        },
+        "SHOWER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 216
+        },
+        "SINK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 374
+        },
+        "STRIP_FOUNDATION": {
+          "precision": 0.9959677419354839,
+          "recall": 0.9983831851253031,
+          "f1": 0.9971740008074284,
+          "support": 1237
+        },
+        "SWITCH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 620
+        },
+        "TOILET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 243
+        },
+        "WALL": {
+          "precision": 0.998089577584377,
+          "recall": 0.9975954738330975,
+          "f1": 0.9978424645421426,
+          "support": 14140
+        },
+        "WINDOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 675
+        }
+      },
+      "fold": 1,
+      "fit_seconds": 43.96477293968201,
+      "predict_ms_per_1000": 20.993419383490142,
+      "rows_train": 154009,
+      "rows_valid": 44522
+    },
+    {
+      "f1_macro": 0.9922964468600292,
+      "f1_weighted": 0.9956621341468898,
+      "accuracy": 0.9956781827285425,
+      "log_loss": 0.043564705830502544,
+      "per_class": {
+        "BEAM": {
+          "precision": 0.9873798076923077,
+          "recall": 0.976232917409388,
+          "f1": 0.9817747236331043,
+          "support": 1683
+        },
+        "COLD_WATER_PIPE": {
+          "precision": 0.9923371647509579,
+          "recall": 1.0,
+          "f1": 0.9961538461538462,
+          "support": 259
+        },
+        "COLUMN": {
+          "precision": 0.9979428101213742,
+          "recall": 1.0,
+          "f1": 0.9989703459637562,
+          "support": 4851
+        },
+        "DOOR": {
+          "precision": 0.9970703125,
+          "recall": 0.9845708775313404,
+          "f1": 0.9907811741872877,
+          "support": 1037
+        },
+        "DRAIN_OR_CLEANOUT": {
+          "precision": 0.9882352941176471,
+          "recall": 1.0,
+          "f1": 0.9940828402366864,
+          "support": 168
+        },
+        "DRAIN_PIPE": {
+          "precision": 1.0,
+          "recall": 0.993993993993994,
+          "f1": 0.9969879518072289,
+          "support": 333
+        },
+        "ELECTRICAL_CONDUIT": {
+          "precision": 1.0,
+          "recall": 0.99899849774662,
+          "f1": 0.999498997995992,
+          "support": 1997
+        },
+        "FLOOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 273
+        },
+        "FOOTING": {
+          "precision": 1.0,
+          "recall": 0.9910536779324056,
+          "f1": 0.9955067398901648,
+          "support": 1006
+        },
+        "HOT_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 98
+        },
+        "LIGHT_POINT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 798
+        },
+        "OTHER": {
+          "precision": 0.9965492622560685,
+          "recall": 0.9941832858499525,
+          "f1": 0.9953648680770145,
+          "support": 8424
+        },
+        "OUTLET": {
+          "precision": 0.9993464052287582,
+          "recall": 1.0,
+          "f1": 0.9996730957829356,
+          "support": 1529
+        },
+        "PANEL_BOARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 43
+        },
+        "RETAINING_WALL": {
+          "precision": 0.9850746268656716,
+          "recall": 0.8354430379746836,
+          "f1": 0.9041095890410958,
+          "support": 79
+        },
+        "SHEAR_WALL": {
+          "precision": 0.960880195599022,
+          "recall": 0.9974619289340102,
+          "f1": 0.9788293897882939,
+          "support": 394
+        },
+        "SHOWER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 166
+        },
+        "SINK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 278
+        },
+        "STRIP_FOUNDATION": {
+          "precision": 0.9929378531073446,
+          "recall": 0.9992892679459844,
+          "f1": 0.9961034360609281,
+          "support": 1407
+        },
+        "SWITCH": {
+          "precision": 0.9983633387888707,
+          "recall": 1.0,
+          "f1": 0.9991809991809992,
+          "support": 610
+        },
+        "TOILET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 182
+        },
+        "WALL": {
+          "precision": 0.9942397289284202,
+          "recall": 0.9973657375934738,
+          "f1": 0.9958002799813346,
+          "support": 11768
+        },
+        "WINDOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 564
+        }
+      },
+      "fold": 2,
+      "fit_seconds": 38.209850788116455,
+      "predict_ms_per_1000": 25.53958266036553,
+      "rows_train": 160584,
+      "rows_valid": 37947
+    },
+    {
+      "f1_macro": 0.9931283973322209,
+      "f1_weighted": 0.9962962728690647,
+      "accuracy": 0.9963113809267655,
+      "log_loss": 0.032621426511320606,
+      "per_class": {
+        "BEAM": {
+          "precision": 0.9934409687184662,
+          "recall": 0.993942453306411,
+          "f1": 0.9936916477416099,
+          "support": 1981
+        },
+        "COLD_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 292
+        },
+        "COLUMN": {
+          "precision": 0.9962647852251505,
+          "recall": 0.9997917534360683,
+          "f1": 0.9980251533104667,
+          "support": 4802
+        },
+        "DOOR": {
+          "precision": 0.988394584139265,
+          "recall": 0.9903100775193798,
+          "f1": 0.989351403678606,
+          "support": 1032
+        },
+        "DRAIN_OR_CLEANOUT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 178
+        },
+        "DRAIN_PIPE": {
+          "precision": 0.9972972972972973,
+          "recall": 0.9813829787234043,
+          "f1": 0.9892761394101877,
+          "support": 376
+        },
+        "ELECTRICAL_CONDUIT": {
+          "precision": 0.999554367201426,
+          "recall": 1.0,
+          "f1": 0.9997771339425006,
+          "support": 2243
+        },
+        "FLOOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 222
+        },
+        "FOOTING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 816
+        },
+        "HOT_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 110
+        },
+        "LIGHT_POINT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 891
+        },
+        "OTHER": {
+          "precision": 0.9989880818529345,
+          "recall": 0.9954066771230115,
+          "f1": 0.9971941638608305,
+          "support": 8926
+        },
+        "OUTLET": {
+          "precision": 0.983323749281196,
+          "recall": 1.0,
+          "f1": 0.9915917657291968,
+          "support": 1710
+        },
+        "PANEL_BOARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "RETAINING_WALL": {
+          "precision": 0.9855072463768116,
+          "recall": 0.8607594936708861,
+          "f1": 0.918918918918919,
+          "support": 79
+        },
+        "SHEAR_WALL": {
+          "precision": 0.9871794871794872,
+          "recall": 0.9956896551724138,
+          "f1": 0.9914163090128756,
+          "support": 464
+        },
+        "SHOWER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 167
+        },
+        "SINK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 276
+        },
+        "STRIP_FOUNDATION": {
+          "precision": 0.9953095684803002,
+          "recall": 1.0,
+          "f1": 0.997649271274095,
+          "support": 1061
+        },
+        "SWITCH": {
+          "precision": 1.0,
+          "recall": 0.9577259475218659,
+          "f1": 0.9784065524944154,
+          "support": 686
+        },
+        "TOILET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 189
+        },
+        "WALL": {
+          "precision": 0.9959050643489888,
+          "recall": 0.9974054235018414,
+          "f1": 0.9966546792673747,
+          "support": 11948
+        },
+        "WINDOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 545
+        }
+      },
+      "fold": 3,
+      "fit_seconds": 36.46581411361694,
+      "predict_ms_per_1000": 18.107677025764325,
+      "rows_train": 159492,
+      "rows_valid": 39039
+    },
+    {
+      "f1_macro": 0.9943400124166643,
+      "f1_weighted": 0.9965552417489025,
+      "accuracy": 0.9965587152536947,
+      "log_loss": 0.03957101444469018,
+      "per_class": {
+        "BEAM": {
+          "precision": 0.9919028340080972,
+          "recall": 0.9939148073022313,
+          "f1": 0.9929078014184397,
+          "support": 1479
+        },
+        "COLD_WATER_PIPE": {
+          "precision": 0.9968354430379747,
+          "recall": 1.0,
+          "f1": 0.9984152139461173,
+          "support": 315
+        },
+        "COLUMN": {
+          "precision": 0.9969814575247952,
+          "recall": 0.9995676610462603,
+          "f1": 0.998272884283247,
+          "support": 4626
+        },
+        "DOOR": {
+          "precision": 0.9940928270042194,
+          "recall": 0.9915824915824916,
+          "f1": 0.9928360724820902,
+          "support": 1188
+        },
+        "DRAIN_OR_CLEANOUT": {
+          "precision": 0.9772727272727273,
+          "recall": 1.0,
+          "f1": 0.9885057471264368,
+          "support": 215
+        },
+        "DRAIN_PIPE": {
+          "precision": 0.99,
+          "recall": 0.9777777777777777,
+          "f1": 0.9838509316770186,
+          "support": 405
+        },
+        "ELECTRICAL_CONDUIT": {
+          "precision": 0.9985401459854014,
+          "recall": 1.0,
+          "f1": 0.9992695398100804,
+          "support": 2052
+        },
+        "FLOOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 302
+        },
+        "FOOTING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 736
+        },
+        "HOT_WATER_PIPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 90
+        },
+        "LIGHT_POINT": {
+          "precision": 0.9975460122699387,
+          "recall": 1.0,
+          "f1": 0.9987714987714987,
+          "support": 813
+        },
+        "OTHER": {
+          "precision": 0.997896120973044,
+          "recall": 0.9922855648535565,
+          "f1": 0.9950829345046877,
+          "support": 7648
+        },
+        "OUTLET": {
+          "precision": 0.9986970684039088,
+          "recall": 1.0,
+          "f1": 0.999348109517601,
+          "support": 1533
+        },
+        "PANEL_BOARD": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "support": 40
+        },
+        "RETAINING_WALL": {
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104,
+          "support": 75
+        },
+        "SHEAR_WALL": {
+          "precision": 0.9883177570093458,
+          "recall": 0.986013986013986,
+          "f1": 0.9871645274212368,
+          "support": 429
+        },
+        "SHOWER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 198
+        },
+        "SINK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 356
+        },
+        "STRIP_FOUNDATION": {
+          "precision": 0.994908350305499,
+          "recall": 1.0,
+          "f1": 0.9974476773864216,
+          "support": 977
+        },
+        "SWITCH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 616
+        },
+        "TOILET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 240
+        },
+        "WALL": {
+          "precision": 0.9959494877293305,
+          "recall": 0.9976927360967459,
+          "f1": 0.9968203497615262,
+          "support": 12569
+        },
+        "WINDOW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 584
+        }
+      },
+      "fold": 4,
+      "fit_seconds": 36.77698564529419,
+      "predict_ms_per_1000": 19.64751375222075,
+      "rows_train": 161045,
+      "rows_valid": 37486
+    }
+  ],
+  "summary": {
+    "f1_macro": {
+      "mean": 0.9931581851139477,
+      "std": 0.0008086560418568049
+    },
+    "f1_weighted": {
+      "mean": 0.9963790510310556,
+      "std": 0.0008987455560357661
+    },
+    "accuracy": {
+      "mean": 0.996389763228315,
+      "std": 0.0008946232686025258
+    },
+    "log_loss": {
+      "mean": 0.03545091076975373,
+      "std": 0.0065175350982456
+    },
+    "fit_seconds": {
+      "mean": 42.30225305557251,
+      "std": 7.406919035785222
+    },
+    "predict_ms_per_1000": {
+      "mean": 22.745979868935805,
+      "std": 4.167080171453709
+    },
+    "per_class_f1": {
+      "BEAM": 0.9918494326215009,
+      "COLD_WATER_PIPE": 0.9946013213917126,
+      "COLUMN": 0.9987525270313367,
+      "DOOR": 0.9921552273060325,
+      "DRAIN_OR_CLEANOUT": 0.9965177174726246,
+      "DRAIN_PIPE": 0.9871030008624511,
+      "ELECTRICAL_CONDUIT": 0.9989248206242245,
+      "FLOOR": 1.0,
+      "FOOTING": 0.9978498374250628,
+      "HOT_WATER_PIPE": 0.9935483870967742,
+      "LIGHT_POINT": 0.9996338903623672,
+      "OTHER": 0.9961710496082865,
+      "OUTLET": 0.9981225942059467,
+      "PANEL_BOARD": 0.9951219512195122,
+      "RETAINING_WALL": 0.9309321438090501,
+      "SHEAR_WALL": 0.9847316359254272,
+      "SHOWER": 1.0,
+      "SINK": 1.0,
+      "STRIP_FOUNDATION": 0.994493540944587,
+      "SWITCH": 0.9955175103350828,
+      "TOILET": 1.0,
+      "WALL": 0.9966116693788163,
+      "WINDOW": 1.0
+    },
+    "model_size_mb": 18.550303
+  }
+}

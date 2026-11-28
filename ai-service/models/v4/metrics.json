@@ -1,0 +1,379 @@
+{
+  "version": "2026-10-26 22:55",
+  "family": "04_gradient_boosting",
+  "params": {
+    "implementation": "lgbm",
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "num_leaves": 127,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "patience": 20
+  },
+  "thresholds": {
+    "ok": 0.95,
+    "review": 0.75,
+    "unknown": 0.38,
+    "novelty": 0.207
+  },
+  "passes": true,
+  "features": 168,
+  "projects": [
+    "Proyecto 1",
+    "Proyecto 2",
+    "Proyecto 3"
+  ],
+  "leave_one_project_out": [
+    {
+      "especialidad": "estructuras",
+      "fuera": "Proyecto 3",
+      "reales fuera": 41,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 29
+    },
+    {
+      "especialidad": "estructuras",
+      "fuera": "Proyecto 1",
+      "reales fuera": 1579,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 40
+    },
+    {
+      "especialidad": "arquitectura",
+      "fuera": "Proyecto 3",
+      "reales fuera": 5124,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 19
+    },
+    {
+      "especialidad": "arquitectura",
+      "fuera": "Proyecto 2",
+      "reales fuera": 858,
+      "sintético": "completo",
+      "segundos": 20
+    },
+    {
+      "especialidad": "arquitectura",
+      "fuera": "Proyecto 1",
+      "reales fuera": 2813,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 18
+    },
+    {
+      "especialidad": "sanitarias",
+      "fuera": "Proyecto 3",
+      "reales fuera": 5923,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 57
+    },
+    {
+      "especialidad": "sanitarias",
+      "fuera": "Proyecto 1",
+      "reales fuera": 1117,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 39
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "fuera": "Proyecto 3",
+      "reales fuera": 3092,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 28
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "fuera": "Proyecto 1",
+      "reales fuera": 2445,
+      "sintético": "sin los símbolos de ese proyecto",
+      "segundos": 21
+    }
+  ],
+  "by_specialty": [
+    {
+      "especialidad": "arquitectura",
+      "pistas": "con",
+      "candidatos": 8795,
+      "F1 macro": 0.9987457571842095,
+      "OK %": 99.30642410460489,
+      "acierto de OK %": 99.97710098465767,
+      "no reconocido %": 0.28425241614553726
+    },
+    {
+      "especialidad": "arquitectura",
+      "pistas": "sin",
+      "candidatos": 8795,
+      "F1 macro": 0.5018981001981323,
+      "OK %": 35.79306424104605,
+      "acierto de OK %": 82.9415501905972,
+      "no reconocido %": 44.69584991472427
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "pistas": "con",
+      "candidatos": 5537,
+      "F1 macro": 0.6580616251040353,
+      "OK %": 88.4594545782915,
+      "acierto de OK %": 94.07921600653329,
+      "no reconocido %": 9.842875203178616
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "pistas": "sin",
+      "candidatos": 5537,
+      "F1 macro": 0.6344771635995917,
+      "OK %": 81.66877370417194,
+      "acierto de OK %": 93.23308270676691,
+      "no reconocido %": 14.935885858768286
+    },
+    {
+      "especialidad": "sanitarias",
+      "pistas": "con",
+      "candidatos": 7040,
+      "F1 macro": 0.6809102717341162,
+      "OK %": 97.6278409090909,
+      "acierto de OK %": 99.257965953732,
+      "no reconocido %": 1.40625
+    },
+    {
+      "especialidad": "sanitarias",
+      "pistas": "sin",
+      "candidatos": 7040,
+      "F1 macro": 0.370394495963084,
+      "OK %": 94.84375,
+      "acierto de OK %": 73.74569417403025,
+      "no reconocido %": 2.6136363636363633
+    },
+    {
+      "especialidad": "estructuras",
+      "pistas": "con",
+      "candidatos": 1620,
+      "F1 macro": 0.5073789071686832,
+      "OK %": 54.44444444444444,
+      "acierto de OK %": 83.90022675736961,
+      "no reconocido %": 32.46913580246913
+    },
+    {
+      "especialidad": "estructuras",
+      "pistas": "sin",
+      "candidatos": 1620,
+      "F1 macro": 0.27213992488204636,
+      "OK %": 32.46913580246913,
+      "acierto de OK %": 56.083650190114064,
+      "no reconocido %": 44.87654320987654
+    }
+  ],
+  "per_class": [
+    {
+      "especialidad": "arquitectura",
+      "clase": "OTHER",
+      "candidatos": 6809,
+      "F1": 0.9987506430513705,
+      "no reconocido %": 0.17623733294169483
+    },
+    {
+      "especialidad": "arquitectura",
+      "clase": "WALL",
+      "candidatos": 1986,
+      "F1": 0.9987408713170485,
+      "no reconocido %": 0.6545820745216516
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "COMMUNICATIONS",
+      "candidatos": 167,
+      "F1": 0.8417721518987341,
+      "no reconocido %": 34.13173652694611
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "ELECTRICAL_CONDUIT",
+      "candidatos": 651,
+      "F1": 0.9081779053084649,
+      "no reconocido %": 20.276497695852534
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "GAS_PIPE",
+      "candidatos": 303,
+      "F1": 0.013114754098360654,
+      "no reconocido %": 20.792079207920793
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "GROUNDING",
+      "candidatos": 2,
+      "F1": 0.8,
+      "no reconocido %": 0.0
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "LIGHT_POINT",
+      "candidatos": 274,
+      "F1": 0.8707753479125248,
+      "no reconocido %": 92.33576642335767
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "OTHER",
+      "candidatos": 3920,
+      "F1": 0.9565109651839921,
+      "no reconocido %": 0.4591836734693878
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "OUTLET",
+      "candidatos": 212,
+      "F1": 0.874141876430206,
+      "no reconocido %": 10.377358490566039
+    },
+    {
+      "especialidad": "eléctricas y gas",
+      "clase": "SPECIAL_OUTLET",
+      "candidatos": 8,
+      "F1": 0.0,
+      "no reconocido %": 0.0
+    },
+    {
+      "especialidad": "sanitarias",
+      "clase": "COLD_WATER_PIPE",
+      "candidatos": 1732,
+      "F1": 0.9886131386861313,
+      "no reconocido %": 1.0969976905311778
+    },
+    {
+      "especialidad": "sanitarias",
+      "clase": "DRAIN_PIPE",
+      "candidatos": 9,
+      "F1": 0.20833333333333334,
+      "no reconocido %": 33.33333333333333
+    },
+    {
+      "especialidad": "sanitarias",
+      "clase": "HOT_WATER_PIPE",
+      "candidatos": 187,
+      "F1": 0.5372168284789645,
+      "no reconocido %": 25.13368983957219
+    },
+    {
+      "especialidad": "sanitarias",
+      "clase": "OTHER",
+      "candidatos": 5112,
+      "F1": 0.9894777864380359,
+      "no reconocido %": 0.5868544600938966
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "BEAM",
+      "candidatos": 188,
+      "F1": 0.7604938271604937,
+      "no reconocido %": 11.702127659574469
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "COLUMN",
+      "candidatos": 159,
+      "F1": 0.5357798165137615,
+      "no reconocido %": 1.257861635220126
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "FOOTING",
+      "candidatos": 7,
+      "F1": 0.7272727272727273,
+      "no reconocido %": 71.42857142857143
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "OTHER",
+      "candidatos": 1185,
+      "F1": 0.7185821697099892,
+      "no reconocido %": 37.89029535864979
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "SLAB",
+      "candidatos": 70,
+      "F1": 0.8095238095238095,
+      "no reconocido %": 62.857142857142854
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "STAIRS",
+      "candidatos": 3,
+      "F1": 0.0,
+      "no reconocido %": 0.0
+    },
+    {
+      "especialidad": "estructuras",
+      "clase": "STRIP_FOUNDATION",
+      "candidatos": 8,
+      "F1": 0.0,
+      "no reconocido %": 50.0
+    }
+  ],
+  "comparison_with_v3": [
+    {
+      "modelo": "v3 (receta del cuaderno 09)",
+      "pistas": "con",
+      "F1 macro": 0.5474508105598606,
+      "acierto de OK %": 97.59161267988723,
+      "OK %": 90.11542403850439,
+      "no reconocido %": 0.0
+    },
+    {
+      "modelo": "v3 (receta del cuaderno 09)",
+      "pistas": "sin",
+      "F1 macro": 0.29334543843893374,
+      "acierto de OK %": 83.83871496475987,
+      "OK %": 81.5678060519631,
+      "no reconocido %": 0.0
+    },
+    {
+      "modelo": "v4",
+      "pistas": "con",
+      "F1 macro": 0.702768519873071,
+      "acierto de OK %": 98.76044832826749,
+      "OK %": 93.83662373546058,
+      "no reconocido %": 4.594678907259682
+    },
+    {
+      "modelo": "v4",
+      "pistas": "sin",
+      "F1 macro": 0.478021572442934,
+      "acierto de OK %": 82.3077977250925,
+      "OK %": 65.03854895494452,
+      "no reconocido %": 24.328178617585454
+    }
+  ],
+  "exported": {
+    "STRUCTURES": {
+      "candidates": 195692,
+      "classes": 12,
+      "seconds": 92,
+      "mb": 11.2
+    },
+    "ARCHITECTURE": {
+      "candidates": 234940,
+      "classes": 6,
+      "seconds": 45,
+      "mb": 4.1
+    },
+    "PLUMBING": {
+      "candidates": 288515,
+      "classes": 16,
+      "seconds": 127,
+      "mb": 6.2
+    },
+    "ELECTRICAL": {
+      "candidates": 221932,
+      "classes": 12,
+      "seconds": 60,
+      "mb": 5.5
+    }
+  },
+  "python": "3.11.17",
+  "smoke": false
+}

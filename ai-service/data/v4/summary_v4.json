@@ -1,0 +1,67 @@
+{
+ "drawings": 1500,
+ "balancing_sheets": {
+  "PLUMB": 1000,
+  "ELEC": 280,
+  "ARCH": 360,
+  "STRUCT_FORMWORK": 200
+ },
+ "seconds": 867,
+ "still_short": {},
+ "candidates": {
+  "STRUCTURES": {
+   "OTHER": 67013,
+   "BEAM": 34000,
+   "COLUMN": 32661,
+   "SLAB": 13735,
+   "FOOTING": 12086,
+   "PLINTH": 8404,
+   "FOUNDATION_BEAM": 8116,
+   "STAIRS": 6354,
+   "STRIP_FOUNDATION": 6292,
+   "SHEAR_WALL": 2109,
+   "WATER_TANK": 1846,
+   "RETAINING_WALL": 1456
+  },
+  "ARCHITECTURE": {
+   "OTHER": 100172,
+   "WALL": 95961,
+   "DOOR": 14929,
+   "WINDOW": 8723,
+   "FLOOR": 5512,
+   "RAILING": 848
+  },
+  "PLUMBING": {
+   "OTHER": 205168,
+   "DRAIN_PIPE": 21242,
+   "COLD_WATER_PIPE": 12456,
+   "VENT_PIPE": 6653,
+   "HOT_WATER_PIPE": 5115,
+   "VALVE": 4988,
+   "TOILET": 3326,
+   "SINK": 3306,
+   "FLOOR_DRAIN": 3274,
+   "CLEANOUT_BOX": 3102,
+   "SHOWER": 2742,
+   "KITCHEN_SINK": 2423,
+   "THREADED_CLEANOUT": 2298,
+   "URINAL": 2073,
+   "BIDET": 2040,
+   "WATER_HEATER": 1269
+  },
+  "ELECTRICAL": {
+   "OTHER": 114207,
+   "ELECTRICAL_CONDUIT": 44833,
+   "OUTLET": 28772,
+   "LIGHT_POINT": 12902,
+   "SWITCH": 6968,
+   "COMMUNICATIONS": 3174,
+   "SPECIAL_OUTLET": 2081,
+   "GAS_PIPE": 968,
+   "PANEL_BOARD": 891,
+   "GROUNDING": 556,
+   "GAS_POINT": 548,
+   "DOORBELL": 495
+  }
+ }
+}
